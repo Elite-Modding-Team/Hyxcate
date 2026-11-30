@@ -25,7 +25,7 @@ public class RedGiantEvent {
         EntityLivingBase entity = event.getEntityLiving();
         CapabilityCelestialEvent Hyxcate = CapabilityCelestialEvent.get(entity.world);
         if (Hyxcate == null || !(entity instanceof IMob || entity instanceof EntityMob)) return;
-        if (event.getSpawner() == null && entity.world.canSeeSky(entity.getPosition())) {
+        if (event.getSpawner() == null) {
             ResourceLocation name = EntityList.getKey(entity);
             if (Hyxcate.currentSolarEvent instanceof SolarEventRedGiant) {
                 if (!HyxcateData.EXCLUSIVE_SPAWNS_RED_GIANT.isEmpty() && !HyxcateData.EXCLUSIVE_SPAWNS_RED_GIANT.contains(name)) {

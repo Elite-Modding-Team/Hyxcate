@@ -28,7 +28,6 @@ import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-// TODO: Blood moon exclusive spawns don't work properly yet
 public class BloodMoonEvent {
     @SubscribeEvent
     public void onLivingTick(LivingEvent.LivingUpdateEvent event) {
@@ -45,7 +44,7 @@ public class BloodMoonEvent {
         EntityLivingBase entity = event.getEntityLiving();
         CapabilityCelestialEvent Hyxcate = CapabilityCelestialEvent.get(entity.world);
         if (Hyxcate == null || !(entity instanceof IMob || entity instanceof EntityMob)) return;
-        if (event.getSpawner() == null && entity.world.canSeeSky(entity.getPosition())) {
+        if (event.getSpawner() == null) {
             ResourceLocation name = EntityList.getKey(entity);
             if (Hyxcate.currentLunarEvent instanceof LunarEventBloodMoon) {
                 if (!HyxcateData.EXCLUSIVE_SPAWNS_BLOOD_MOON.isEmpty() && !HyxcateData.EXCLUSIVE_SPAWNS_BLOOD_MOON.contains(name)) {

@@ -22,7 +22,7 @@ public class GrimEclipseEvent {
         EntityLivingBase entity = event.getEntityLiving();
         CapabilityCelestialEvent Hyxcate = CapabilityCelestialEvent.get(entity.world);
         if (Hyxcate == null || !(entity instanceof IMob || entity instanceof EntityMob)) return;
-        if (event.getSpawner() == null && entity.world.canSeeSky(entity.getPosition())) {
+        if (event.getSpawner() == null) {
             ResourceLocation name = EntityList.getKey(entity);
             if (Hyxcate.currentSolarEvent instanceof SolarEventGrimEclipse) {
                 if (!HyxcateData.EXCLUSIVE_SPAWNS_GRIM_ECLIPSE.isEmpty() && !HyxcateData.EXCLUSIVE_SPAWNS_GRIM_ECLIPSE.contains(name)) {

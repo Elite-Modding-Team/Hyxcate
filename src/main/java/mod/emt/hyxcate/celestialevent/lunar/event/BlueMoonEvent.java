@@ -36,7 +36,7 @@ public class BlueMoonEvent {
         EntityLivingBase entity = event.getEntityLiving();
         CapabilityCelestialEvent Hyxcate = CapabilityCelestialEvent.get(entity.world);
         if (Hyxcate == null || !(entity instanceof IMob || entity instanceof EntityMob)) return;
-        if (event.getSpawner() == null && entity.world.canSeeSky(entity.getPosition())) {
+        if (event.getSpawner() == null) {
             ResourceLocation name = EntityList.getKey(entity);
             if (Hyxcate.currentLunarEvent instanceof LunarEventBlueMoon) {
                 if (!HyxcateData.EXCLUSIVE_SPAWNS_BLUE_MOON.isEmpty() && !HyxcateData.EXCLUSIVE_SPAWNS_BLUE_MOON.contains(name)) {

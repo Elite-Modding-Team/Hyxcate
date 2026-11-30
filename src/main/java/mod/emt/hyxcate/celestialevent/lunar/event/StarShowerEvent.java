@@ -20,7 +20,7 @@ public class StarShowerEvent {
         EntityLivingBase entity = event.getEntityLiving();
         CapabilityCelestialEvent Hyxcate = CapabilityCelestialEvent.get(entity.world);
         if (Hyxcate == null || !(entity instanceof IMob || entity instanceof EntityMob)) return;
-        if (event.getSpawner() == null && entity.world.canSeeSky(entity.getPosition())) {
+        if (event.getSpawner() == null) {
             ResourceLocation name = EntityList.getKey(entity);
             if (Hyxcate.currentLunarEvent instanceof LunarEventStarShower) {
                 if (!HyxcateData.EXCLUSIVE_SPAWNS_STAR_SHOWER.isEmpty() && !HyxcateData.EXCLUSIVE_SPAWNS_STAR_SHOWER.contains(name)) {
