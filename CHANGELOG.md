@@ -53,6 +53,8 @@ Datafixers have been utilized to transfer old ids into the new update, but it is
 - Fixed night event sky color not actually working at all
 - Fixed odd behaviors when the glow effect is applied by Astral Erosion
 - Fixed Hyxcate potion effects causing a crash when applied by food
+- Fully fixed special spawns in most events
+- Fixed event lightmaps losing their color on higher brightness settings
 ### Removed
 - Removed beam sword swing and hit sounds, these were relocated to another project
 ---

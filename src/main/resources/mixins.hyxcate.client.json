@@ -4,6 +4,7 @@
   "client": [
     "HyxcateCloudColorMixin",
     "HyxcateLightmapColorsMixin",
+    "HyxcateLightmapGammaMixin",
     "HyxcateRenderSkyMixin",
     "HyxcateRenderStarMixin",
     "HyxcateSkyColorMixin",
