@@ -140,7 +140,7 @@ public class VignetteEvent {
     private void updateRedGiant(Minecraft mc) {
         CapabilityCelestialEvent celestialEvent = CapabilityCelestialEvent.get(mc.world);
         boolean underSky = mc.world.canSeeSky(mc.player.getPosition());
-        boolean active = celestialEvent != null && celestialEvent.currentSolarEvent instanceof SolarEventRedGiant && underSky;
+        boolean active = celestialEvent != null && celestialEvent.currentSolarEvent instanceof SolarEventRedGiant && underSky && !mc.player.isSpectator();
         if (active != experiencedRedGiant) {
             experiencedRedGiant = active;
             RED_GIANT.setActive(active);
